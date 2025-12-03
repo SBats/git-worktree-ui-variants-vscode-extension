@@ -7,6 +7,7 @@ import * as path from 'path';
 import { DetectionResult, WorktreeInfo } from '../types';
 import {
   isInsideWorkTree,
+  getRepoRoot,
   getCurrentBranch,
   getCurrentCommit,
   isDetachedHead,
@@ -109,14 +110,20 @@ export class WorktreeDetector {
    * Detect worktree information
    */
   private async detectWorktreeInfo(): Promise<WorktreeInfo> {
-    const gitPath = path.join(this.workspacePath, '.git');
+    // Get the actual git repository root (handles subfolders)
+    const repoRoot = await getRepoRoot(this.workspacePath);
+    if (!repoRoot) {
+      throw new Error('Could not determine git repository root');
+    }
+
+    const gitPath = path.join(repoRoot, '.git');
 
     // Check if .git is a file (linked worktree) or directory (main repo)
     const stat = await fs.stat(gitPath);
     const isLinked = stat.isFile();
 
-    // Get worktree name - use meaningful name (parent folder if current is "src")
-    const name = getMeaningfulName(this.workspacePath);
+    // Get worktree name - use meaningful name from repo root (parent folder if "src")
+    const name = getMeaningfulName(repoRoot);
 
     // Get branch and commit info
     const [branch, commitHash, detached] = await Promise.all([
@@ -128,7 +135,7 @@ export class WorktreeDetector {
     return {
       type: isLinked ? 'linked' : 'main',
       name,
-      path: this.workspacePath,
+      path: repoRoot,
       branch,
       isDetached: detached,
       commitHash,
