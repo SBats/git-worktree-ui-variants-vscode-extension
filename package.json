@@ -1,0 +1,121 @@
+{
+  "name": "git-worktree-ui-variants",
+  "displayName": "Git Worktree UI Variants",
+  "description": "Customize VS Code/Cursor header color and display status bar indicator based on the current git worktree",
+  "version": "0.1.0",
+  "publisher": "simonbats",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "worktree",
+    "ui",
+    "customization",
+    "color",
+    "theme"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/simonbats/git-worktree-ui-variants"
+  },
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "workspaceContains:.git"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "worktreeUI.refresh",
+        "title": "Refresh Worktree Status",
+        "category": "Git Worktree UI"
+      },
+      {
+        "command": "worktreeUI.showWorktrees",
+        "title": "Show All Worktrees",
+        "category": "Git Worktree UI"
+      },
+      {
+        "command": "worktreeUI.openSettings",
+        "title": "Open Settings",
+        "category": "Git Worktree UI"
+      }
+    ],
+    "configuration": {
+      "title": "Git Worktree UI",
+      "properties": {
+        "worktreeUI.enableColorCustomization": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable title bar color customization based on worktree"
+        },
+        "worktreeUI.enableStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show worktree name in status bar"
+        },
+        "worktreeUI.colorMappings": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+          },
+          "description": "Custom color mappings for worktree names (e.g., {\"main\": \"#553955\", \"develop\": \"#295f3f\"})"
+        },
+        "worktreeUI.defaultColor": {
+          "type": "string",
+          "default": "#553955",
+          "pattern": "^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+          "description": "Default color for worktrees without custom mapping"
+        },
+        "worktreeUI.statusBarAlignment": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "left",
+          "description": "Status bar item alignment"
+        },
+        "worktreeUI.statusBarPriority": {
+          "type": "number",
+          "default": 100,
+          "description": "Status bar item priority (higher = closer to edge)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --platform=node --target=es2020 --minify",
+    "watch": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --platform=node --target=es2020 --sourcemap --watch",
+    "compile": "tsc -p ./",
+    "lint": "eslint src --ext ts",
+    "lint:fix": "eslint src --ext ts --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "package": "vsce package",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vitest/coverage-v8": "^1.0.0",
+    "esbuild": "^0.19.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  }
+}

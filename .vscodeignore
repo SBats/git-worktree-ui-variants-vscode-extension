@@ -1,0 +1,29 @@
+# Source files
+src/**
+test/**
+out/**
+
+# Config files
+.vscode/**
+.github/**
+.eslintrc*
+eslint.config.*
+tsconfig.json
+*.ts
+*.map
+
+# Documentation
+doc/**
+*.md
+!README.md
+!CHANGELOG.md
+
+# Development
+node_modules/**
+coverage/**
+.gitignore
+.vscodeignore
+
+# Misc
+*.vsix
+.DS_Store
