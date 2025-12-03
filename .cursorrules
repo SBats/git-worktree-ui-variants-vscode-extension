@@ -1,0 +1,72 @@
+# Cursor Rules for Git Worktree UI Variants Extension
+
+## Project Overview
+This is a VS Code/Cursor extension that customizes the IDE header-bar color and displays a tag indicating the current git worktree. The goal is to provide clear visual differentiation between different git worktrees.
+
+## Architecture Principles
+
+### Code Organization
+- **src/**: All TypeScript source code
+  - `extension.ts`: Main entry point, handles activation/deactivation
+  - `worktree/`: Git worktree detection and management
+  - `ui/`: Status bar and color customization logic
+  - `config/`: Configuration management
+  - `types/`: TypeScript type definitions
+- **test/**: Unit and integration tests
+- **doc/**: Project documentation
+
+### Naming Conventions
+- Files: `kebab-case.ts`
+- Classes: `PascalCase`
+- Functions/methods: `camelCase`
+- Constants: `UPPER_SNAKE_CASE`
+- Interfaces: `I` prefix not required, use descriptive names like `WorktreeInfo`
+
+### TypeScript Guidelines
+- Use strict TypeScript configuration
+- Prefer `interface` over `type` for object shapes
+- Use explicit return types on public functions
+- Avoid `any` type - use `unknown` with type guards if needed
+- Use const assertions where appropriate
+
+### VS Code Extension Patterns
+- Use disposable pattern for all subscriptions
+- Register all disposables in `context.subscriptions`
+- Lazy-load expensive operations
+- Handle errors gracefully with user-friendly messages
+- Use VS Code's built-in theming system
+
+### Git Integration
+- Always check if git is available before operations
+- Handle detached HEAD state
+- Support both main repositories and linked worktrees
+- Cache worktree information to avoid repeated git calls
+
+## Testing Requirements
+- Unit tests for core logic (worktree detection, color generation)
+- Integration tests for VS Code API interactions
+- Mock `child_process` for git command tests
+- Target 80%+ code coverage for core modules
+
+## Error Handling
+- Use specific error types/classes
+- Log errors with context for debugging
+- Show actionable messages to users
+- Never swallow errors silently
+
+## Performance
+- Activation should complete under 100ms
+- Avoid blocking the main thread
+- Use async/await for all I/O operations
+- Debounce frequent operations
+
+## Documentation
+- JSDoc comments on public APIs
+- Update doc/ files when architecture changes
+- Keep README.md current with features
+- Document configuration options in package.json
+
+## Commit Guidelines
+- Use conventional commits (feat:, fix:, docs:, refactor:, test:)
+- Keep commits atomic and focused
+- Reference issues when applicable
