@@ -14,6 +14,38 @@ import {
 } from './git-commands';
 
 /**
+ * Pattern to match generic worktree folder names like "src", "src1", "src2", etc.
+ * These names are not meaningful and we should use the parent folder name instead.
+ */
+const GENERIC_FOLDER_PATTERN = /^src\d*$/;
+
+/**
+ * Check if a folder name is generic (not meaningful for identification)
+ */
+export function isGenericFolderName(folderName: string): boolean {
+  return GENERIC_FOLDER_PATTERN.test(folderName);
+}
+
+/**
+ * Get a meaningful name from a workspace path.
+ * If the folder name is generic (like "src"), use the parent folder name.
+ */
+export function getMeaningfulName(workspacePath: string): string {
+  const folderName = path.basename(workspacePath);
+
+  if (isGenericFolderName(folderName)) {
+    const parentPath = path.dirname(workspacePath);
+    const parentName = path.basename(parentPath);
+    // Avoid returning empty or root-level names
+    if (parentName && parentName !== '.' && parentName !== '/') {
+      return parentName;
+    }
+  }
+
+  return folderName;
+}
+
+/**
  * Detects git worktrees and provides worktree information
  */
 export class WorktreeDetector {
@@ -83,14 +115,8 @@ export class WorktreeDetector {
     const stat = await fs.stat(gitPath);
     const isLinked = stat.isFile();
 
-    // Get worktree name
-    let name: string;
-    if (isLinked) {
-      name = await this.getLinkedWorktreeName(gitPath);
-    } else {
-      // Main repo - use folder name
-      name = path.basename(this.workspacePath);
-    }
+    // Get worktree name - use meaningful name (parent folder if current is "src")
+    const name = getMeaningfulName(this.workspacePath);
 
     // Get branch and commit info
     const [branch, commitHash, detached] = await Promise.all([
@@ -110,30 +136,6 @@ export class WorktreeDetector {
   }
 
   /**
-   * Extract worktree name from .git file content
-   */
-  private async getLinkedWorktreeName(gitFilePath: string): Promise<string> {
-    const content = await fs.readFile(gitFilePath, 'utf8');
-
-    // Format: "gitdir: /path/to/main/.git/worktrees/worktree-name"
-    const match = content.match(/gitdir:\s*(.+)/);
-
-    if (match) {
-      const gitDir = match[1].trim();
-      const parts = gitDir.split(path.sep);
-
-      // Find the worktree name after "worktrees" in the path
-      const worktreesIndex = parts.indexOf('worktrees');
-      if (worktreesIndex !== -1 && parts[worktreesIndex + 1]) {
-        return parts[worktreesIndex + 1];
-      }
-    }
-
-    // Fallback to folder name
-    return path.basename(this.workspacePath);
-  }
-
-  /**
    * List all worktrees in the repository
    */
   async listAll(): Promise<WorktreeInfo[]> {
@@ -142,7 +144,7 @@ export class WorktreeDetector {
     // First worktree in the list is always the main one
     return parsedWorktrees.map((wt, index) => ({
       type: index === 0 ? 'main' : 'linked',
-      name: path.basename(wt.path),
+      name: getMeaningfulName(wt.path),
       path: wt.path,
       branch: wt.branch,
       isDetached: wt.isDetached,

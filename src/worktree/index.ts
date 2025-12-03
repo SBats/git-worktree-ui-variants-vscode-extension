@@ -2,7 +2,11 @@
  * Worktree module exports
  */
 
-export { WorktreeDetector } from './detector';
+export {
+  WorktreeDetector,
+  isGenericFolderName,
+  getMeaningfulName,
+} from './detector';
 export {
   execGit,
   isInsideWorkTree,

@@ -9,5 +9,11 @@
     "out": true,
     "dist": true,
     "node_modules": true
+  },
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#4e22a0",
+    "titleBar.activeForeground": "#ffffff",
+    "titleBar.inactiveBackground": "#4e22a0cc",
+    "titleBar.inactiveForeground": "#ffffffcc"
   }
 }
