@@ -30,7 +30,9 @@
     "workspace"
   ],
   "activationEvents": [
-    "workspaceContains:.git"
+    "workspaceContains:.git",
+    "workspaceContains:**/.git",
+    "onStartupFinished"
   ],
   "contributes": {
     "commands": [
