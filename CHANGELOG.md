@@ -25,12 +25,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `Git Worktree UI: Show All Worktrees` - Quick picker to view/switch worktrees
   - `Git Worktree UI: Open Settings` - Open extension settings
 - Automatic color generation for worktrees without custom mappings
+- Smart folder naming for monorepo structures (uses parent folder name for generic `src*` folders)
+- Support for workspaces opened in git repository subfolders
 - Support for both VS Code and Cursor IDE
-- Comprehensive unit tests
+- Comprehensive unit tests (58 tests)
 
 ### Technical Details
 
 - Built with TypeScript and esbuild
 - Zero runtime dependencies (VS Code API only)
 - Supports VS Code 1.85.0 and later
-- Activates on `workspaceContains:.git`
+- Activates on `workspaceContains:.git`, `workspaceContains:**/.git`, and `onStartupFinished`
