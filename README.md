@@ -27,19 +27,14 @@ A VS Code/Cursor extension that provides visual differentiation between git work
 
 ## Installation
 
-### From VS Code Marketplace
-
-1. Open VS Code
-2. Go to Extensions (Ctrl+Shift+X / Cmd+Shift+X)
-3. Search for "Git Worktree UI Variants"
-4. Click Install
-
 ### From VSIX File
 
-1. Download the `.vsix` file from [Releases](https://github.com/simonbats/git-worktree-ui-variants/releases)
-2. In VS Code, open Command Palette (Ctrl+Shift+P / Cmd+Shift+P)
-3. Run "Extensions: Install from VSIX..."
-4. Select the downloaded file
+1. Clone the repository
+2. Run `npm run build`
+3. Run `npm run package`
+4. In VS Code, open Command Palette (Ctrl+Shift+P / Cmd+Shift+P)
+5. Run "Extensions: Install from VSIX..."
+6. Select the built VSIX file
 
 ## Usage
 
